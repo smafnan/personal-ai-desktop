@@ -1,133 +1,147 @@
-# Personal AI
+<p align="center">
+  <img src="docs/banner.png" alt="Personal AI" width="100%">
+</p>
 
-A desktop chat app powered by **NVIDIA's free API**. On first launch it asks for
-your NVIDIA API key, saves it locally, then works as a full chat box. You can chat,
-**upload files**, and ask for replies as **images** or **video**.
+<h1 align="center">Personal AI — Desktop</h1>
 
-> Personal project — not affiliated with any company.
+<p align="center">
+  A lightweight Windows chat app powered by <b>NVIDIA's free AI models</b>.<br>
+  Chat, read your files, see images, and generate pictures and video — in a nostalgic
+  <b>Windows&nbsp;98</b> interface (with Dark &amp; Light themes too).
+</p>
 
----
-
-## Features
-
-- **Chat** — streaming replies. Default model **Llama 3.1 8B**; switch to any
-  NVIDIA-hosted model in Settings.
-- **File upload (📎)** — attach **PDF, text, code, CSV** (read as context) or
-  **images** (sent to a vision model so the AI can "see" them).
-- **Image replies (🖼)** — switch to *Image* mode and describe a picture; it's
-  generated with FLUX / Stable Diffusion.
-- **Video replies (🎬)** — *experimental* text-to-video via **NVIDIA Cosmos**
-  (see the caveat below).
-- Custom app **name and icon** baked into the `.exe`.
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-3776AB">
+  <img alt="Powered by" src="https://img.shields.io/badge/AI-NVIDIA%20NIM-76B900">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
+</p>
 
 ---
 
-## Step 1 — Get your free NVIDIA API key
+## ✨ What it does
 
-1. Go to **https://build.nvidia.com** and sign in (free).
-2. Open any model and click **"Get API Key"**.
-3. Copy the key — it starts with `nvapi-...`. Keep it private.
+Personal AI is a desktop client for [NVIDIA's free NIM API](https://build.nvidia.com).
+You bring your own free API key; the app gives you a clean, fast chat experience with a
+few extra tricks.
 
-The same key works for chat, vision, and image models.
-
----
-
-## Step 2 — Install Python (one time)
-
-Get Python 3.10+ from https://www.python.org/downloads/ and tick
-**"Add Python to PATH"** during install.
-
----
-
-## Step 3 — Try it from source (quick test)
-
-Put `app.py`, `requirements.txt`, `icon.ico`, `run.bat`, `build_exe.bat` in one
-folder and **double-click `run.bat`**. Paste your `nvapi-...` key and start.
+| | Feature |
+|---|---|
+| 💬 | **Streaming chat** with any NVIDIA-hosted model (Llama, Mistral, Gemma, DeepSeek, …) |
+| 🖼️ | **Image understanding** — drop in a picture and ask about it (vision models) |
+| 📄 | **File upload** — PDFs, text, code and CSV are read and used as context |
+| 🎨 | **Image generation** — FLUX / Stable Diffusion from a text prompt |
+| 🎬 | **Video generation** *(experimental)* — NVIDIA Cosmos text-to-video |
+| 🔑 | **Per-model API keys** — one general key, plus optional separate keys for vision/image/video |
+| 🪟 | **Three themes** — Windows 98 (default), Dark, Light |
 
 ---
 
-## Step 4 — Build the .exe
+## 🖥️ Screenshots
 
-Double-click **`build_exe.bat`** (or run the command below) on Windows:
+<p align="center">
+  <img src="docs/screenshot-win98.png" alt="Windows 98 theme" width="80%">
+  <br><em>Windows 98 theme — the default look, with a working Start menu and taskbar.</em>
+</p>
 
-```
-pyinstaller --onefile --windowed --name "PersonalAI" --icon icon.ico --collect-all webview app.py
-```
-
-Result: **`dist\PersonalAI.exe`** — double-click to run, or share it. The NVIDIA
-key is **not** baked in; each person enters their own on first launch.
-
----
-
-## Using the app
-
-- **Mode buttons** (above the text box): **Chat / Image / Video**.
-- **Chat:** type and press **Enter** (Shift+Enter = new line).
-- **Attach files:** click **📎** in Chat mode, pick PDFs/images/text. They appear
-  as chips; click **×** to remove. Then send your message.
-- **Generate an image:** click **🖼 Image**, describe it, press send.
-- **Generate a video:** click **🎬 Video**, describe it, press send (experimental).
-- **Settings (⚙):** change key, chat model, vision model, image model, video
-  model, base URL, and a system prompt (e.g. *"You are a patient tutor."*).
-
-Settings are stored at `C:\Users\<you>\.personal_ai\config.json`.
+<p align="center">
+  <img src="docs/screenshot-dark.png" alt="Dark theme" width="80%">
+  <br><em>Dark theme — switch any time from the Start menu or the theme button.</em>
+</p>
 
 ---
 
-## ⚠️ About video (read this)
+## 🚀 Install (for users — no coding needed)
 
-NVIDIA's free API does host **text-to-video models (the Cosmos family:
-`nvidia/cosmos-predict1-7b`, `nvidia/cosmos3-nano`)**, and the app wires to them.
-But be aware:
+1. Go to the [**Releases**](../../releases/latest) page.
+2. Download **`PersonalAI-Setup.exe`**.
+3. Run it. If Windows SmartScreen warns you (the app isn't code-signed), click
+   **More info → Run anyway**.
+4. Launch **Personal AI** from the Start menu or desktop shortcut.
+5. On first launch, paste a **free NVIDIA API key** (see below) and start chatting.
 
-- These are **physics/world-simulation** models aimed at robotics & autonomous-
-  vehicle research — not polished "cinematic clip" generators.
-- They run **asynchronously** (the app submits the job and polls for the result),
-  so a clip can take **minutes**, and may be **queued or unavailable** on the free
-  tier. If it returns nothing usable, the app tells you and you can switch the
-  video model in Settings.
+> The app is self-contained — **Python is not required** to run the installed app.
 
-Image generation, by contrast, is fast and reliable.
+### Getting your free NVIDIA API key
+
+1. Sign in at **[build.nvidia.com](https://build.nvidia.com)** (free).
+2. Open any model and click **“Get API Key”**.
+3. Copy the key (it starts with `nvapi-`) and paste it into Personal AI.
+
+Your key is stored **only on your computer** (`%USERPROFILE%\.personal_ai\config.json`)
+and is sent directly to NVIDIA — never to anyone else.
 
 ---
 
-## How it works
+## 🎛️ Using the app
 
-```
-[ UI: Chat / Image / Video, file upload ]
-                |  pywebview bridge
-[ Python backend (app.py) ]
-   ├─ chat / vision  -> https://integrate.api.nvidia.com/v1/chat/completions   (streaming)
-   ├─ image          -> /v1/images/generations  (or ai.api.nvidia.com/v1/genai/<model>)
-   └─ video          -> ai.api.nvidia.com/v1/genai/<cosmos>  + NVCF status polling
+- **Start button** (bottom-left, Win98 mode) → switch themes or open Settings.
+- **Chat / Image / Video** buttons pick what you’re generating.
+- **📎** attaches files (PDF, text, images).
+- **Settings (⚙)** lets you choose models and set **per-model API keys**:
+  a general key for chat, and optional separate keys for the vision, image and video
+  models (each falls back to the general key if left blank).
+
+---
+
+## 🛠️ Build it yourself (for developers)
+
+Requirements: **Windows**, **Python 3.10+** ([python.org](https://www.python.org/downloads/),
+tick *Add to PATH*), and **[Inno Setup 6](https://jrsoftware.org/isdl.php)** (only for the installer).
+
+### Run from source
+```bat
+pip install -r requirements.txt
+python app.py
 ```
 
----
-
-## Troubleshooting
-
-- **401** → bad/expired key. Settings → paste a new key.
-- **404 / model not found** → that model isn't on your account; pick another.
-- **Image upload ignored** → make sure the **vision model** (Settings) is a
-  vision-capable one (the defaults are).
-- **Video error / timeout** → expected on free tier; try `nvidia/cosmos3-nano`
-  or skip video.
-- **Blank window in the .exe** → install Microsoft **Edge WebView2 Runtime**
-  (ships with Win10/11; free "Evergreen" installer from Microsoft otherwise).
-- **Antivirus flags the one-file .exe** → common PyInstaller false positive; allow
-  it, or build without `--onefile` to ship a folder instead.
-
----
-
-## Change the defaults
-
-Edit the top of `app.py`:
-
-```python
-DEFAULT_MODEL        = "meta/llama-3.1-8b-instruct"
-DEFAULT_VISION_MODEL = "meta/llama-3.2-11b-vision-instruct"
-DEFAULT_IMAGE_MODEL  = "black-forest-labs/flux.1-schnell"
-DEFAULT_VIDEO_MODEL  = "nvidia/cosmos-predict1-7b"
+### Build a standalone .exe
+```bat
+build_exe.bat
+:: output -> dist\PersonalAI.exe
 ```
 
-then rebuild.
+### Build the shareable installer
+```bat
+build_installer.bat
+:: output -> Output\PersonalAI-Setup.exe
+```
+
+| File | Purpose |
+|------|---------|
+| `app.py` | The whole application (pywebview UI + NVIDIA API logic) |
+| `requirements.txt` | Python dependencies |
+| `run.bat` | Install deps + run from source |
+| `build_exe.bat` | PyInstaller → single `.exe` |
+| `build_installer.bat` | PyInstaller + Inno Setup → `Setup.exe` |
+| `installer.iss` | Inno Setup configuration |
+| `icon.ico` / `icon.png` | App icon |
+
+Change default models near the top of `app.py` (`DEFAULT_MODEL`, `DEFAULT_IMAGE_MODEL`, …).
+
+---
+
+## ❓ Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| **401 error** | API key is wrong/expired — paste a fresh one in Settings. |
+| **404 / model not found** | That model isn’t on your account — pick another from the dropdown. |
+| **Blank white window** | Install the free **Microsoft Edge WebView2 Runtime** (ships with Win 10/11). |
+| **Antivirus flags the .exe** | Common PyInstaller false positive — allow it, or build without `--onefile`. |
+| **Video never finishes** | NVIDIA Cosmos is slow / may need a paid tier — expected on free accounts. |
+
+---
+
+## 🔒 Privacy
+
+Personal AI has no backend of its own. Your messages and API keys go **straight from
+your PC to NVIDIA**. Nothing is collected or stored anywhere else.
+
+---
+
+## 📄 License
+
+Released under the MIT License. Not affiliated with or endorsed by NVIDIA or Anthropic.
+
+> Looking for the browser version? See **[personal-ai-web](https://github.com/smafnan/personal-ai-web)**.
